@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>English Portfolio – Unified Portal</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100dvh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Layout Container Adaptive (Student vs Admin) */
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 16px 14px 48px;
+      transition: max-width 0.2s ease;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        max-width: 820px;
+        padding: 24px 20px 56px;
+      }
+      .app-shell.wide-mode {
+        max-width: 1100px;
+      }
+    }
+
+    /* Login View */
+    .login-wrapper {
+      min-height: calc(100dvh - 52px);
+      max-width: 460px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 24px;
+      }
+    }
+
+    .login-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .login-subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    h1 {
+      margin: 4px 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .input-control, select, textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+      font-size: 14px;
+    }
+
+    .input-control:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 9px 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-block {
+      width: 100%;
+      min-height: 48px;
+      font-size: 15px;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      min-height: 40px;
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      min-height: 40px;
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+
+    .alert {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .alert-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid #fde68a;
+    }
+
+    .alert-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .topbar-actions, .toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* KPI Grids */
+    .kpi-grid-student {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .kpi-grid-student {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .kpi-grid-admin {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .kpi-grid-admin {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Student Progress & Tasks */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-fill.achieved {
+      background: var(--success);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .task-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0 0 3px;
+    }
+
+    .task-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Pills */
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-done, .pill-ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .pill-open {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .pill-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .pill-pending {
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+
+    /* Admin Tabs & Table */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--surface);
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .sub-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--surface-soft);
+    }
+
+    .rubric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    @media (min-width: 768px) {
+      .rubric-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .answer-preview {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    /* Modal Ganti PIN */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+
+    .helper-text {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+
+    <!-- ==================== VIEW 1: UNIFIED LOGIN (SISWA / GURU / ADMIN) ==================== -->
+    <section id="loginView" class="login-wrapper">
+      <div class="brand-badge">English Portfolio · Unified Portal</div>
+      <div class="card" style="margin-bottom:0;">
+        <h1 class="login-title">Masuk Portal English Portfolio</h1>
+        <p class="login-subtitle">Satu pintu masuk untuk <strong>Siswa</strong>, <strong>Guru</strong>, dan <strong>Admin</strong>. Sistem otomatis menampilkan dashboard sesuai peran akun Anda.</p>
+
+        <div id="loginAlert" class="alert alert-error hidden" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="nisInput">NIS / ID Akun</label>
+            <input
+              id="nisInput"
+              name="nis"
+              type="text"
+              autocomplete="username"
+              placeholder="Masukkan NIS siswa atau ID guru/admin"
+              class="input-control"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="pinInput">PIN / Password</label>
+            <input
+              id="pinInput"
+              name="pin"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Masukkan PIN akun Anda"
+              class="input-control"
+              required
+            />
+          </div>
+
+          <button id="loginBtn" type="submit" class="btn btn-primary btn-block">
+            <span id="loginBtnText">Masuk ke Portal</span>
+          </button>
+        </form>
+
+        <p class="helper-text">
+          Lupa PIN atau akun terkunci? Hubungi guru Bahasa Inggris atau administrator sekolah.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: DASHBOARD PORTOFOLIO SISWA ==================== -->
+    <main id="studentDashboardView" class="hidden">
+      <header class="topbar">
+        <div>
+          <span class="brand-badge" style="margin-bottom:6px;">PORTAL SISWA</span>
+          <h1 id="studentGreeting">Selamat belajar!</h1>
+          <p id="studentClassMeta" class="muted" style="margin:0;">NIS: - · Kelas: -</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="studentRefreshBtn" type="button" class="btn btn-secondary">Muat Ulang</button>
+          <button id="openPinModalBtn" type="button" class="btn btn-secondary">Ganti PIN</button>
+          <button id="studentLogoutBtn" type="button" class="btn btn-danger-soft">Keluar</button>
+        </div>
+      </header>
+
+      <div id="forcedPinNotice" class="alert alert-warn hidden">
+        Anda masih menggunakan PIN awal. Demi keamanan akun, disarankan segera mengganti PIN melalui tombol <strong>Ganti PIN</strong>.
+      </div>
+
+      <div id="targetStatusBanner" class="alert alert-warn">
+        Memuat status target portofolio...
+      </div>
+
+      <!-- Ringkasan Nilai & Target -->
+      <section class="kpi-grid-student" aria-label="Ringkasan Portofolio">
+        <div class="kpi-card">
+          <div class="kpi-label">Nilai Rata-Rata</div>
+          <div id="avgScoreValue" class="kpi-value">0</div>
+          <div id="avgTargetSub" class="kpi-sub">Target rata-rata: 80</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">Tugas Selesai</div>
+          <div id="doneCountValue" class="kpi-value">0/10</div>
+          <div id="minTaskSub" class="kpi-sub">Minimal tugas wajib: 10</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">Pencapaian Target</div>
+          <div id="targetPctValue" class="kpi-value">0%</div>
+          <div id="sessionExpSub" class="kpi-sub">Sesi aktif</div>
+        </div>
+      </section>
+
+      <!-- Progress Bar Target -->
+      <section class="card" aria-label="Progress Target Portofolio">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:14px;">Progres Menuju Target Portofolio</strong>
+          <span id="targetRuleLabel" style="font-size:12px; color:var(--muted);">Target nilai 80 · Penyelesaian 90%</span>
+        </div>
+        <div class="progress-track">
+          <div id="targetProgressFill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+        <div id="targetRecommendation" style="font-size:13px; color:var(--muted);">
+          Kerjakan tugas sesuai kelas Anda dan pantau pembaruan nilai setelah pengiriman.
+        </div>
+      </section>
+
+      <!-- Daftar Tugas Kelas -->
+      <div class="section-title">
+        <span>Daftar Tugas Kelas</span>
+        <span id="bankSourceBadge" style="font-size:12px; font-weight:700; color:var(--primary);">Bank: BANK_7</span>
+      </div>
+
+      <section id="taskListContainer" class="task-list" aria-label="Daftar Tugas"></section>
+    </main>
+
+    <!-- ==================== VIEW 3: DASHBOARD GURU & ADMIN ==================== -->
+    <main id="adminDashboardView" class="hidden">
+      <header class="topbar">
+        <div>
+          <span class="brand-badge" style="margin-bottom:6px;">PORTAL GURU & ADMIN</span>
+          <h1 id="adminGreeting">Dashboard Pemantauan & Penilaian</h1>
+          <p class="muted" id="adminMeta" style="margin:0;">Akun: -</p>
+        </div>
+        <div class="toolbar">
+          <select id="kelasFilterSelect" style="width:auto; min-width:155px; min-height:40px; font-size:13px;">
+            <option value="ALL">Semua Kelas</option>
+          </select>
+          <button type="button" id="adminRefreshBtn" class="btn btn-secondary">Muat Ulang</button>
+          <button type="button" id="recalcBtn" class="btn btn-primary" style="min-height:40px; font-size:13px;">Hitung Ulang Rekap</button>
+          <button type="button" id="adminOpenPinModalBtn" class="btn btn-secondary">Ganti PIN</button>
+          <button type="button" id="adminLogoutBtn" class="btn btn-danger-soft">Keluar</button>
+        </div>
+      </header>
+
+      <div id="adminNotice" class="alert hidden"></div>
+
+      <!-- KPI Guru/Admin -->
+      <section class="kpi-grid-admin">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Siswa</div>
+          <div id="kpiTotalSiswa" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Target Tercapai</div>
+          <div id="kpiTercapai" class="kpi-value" style="color:var(--success);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Perlu Perhatian</div>
+          <div id="kpiPerluPerhatian" class="kpi-value" style="color:var(--warn);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Menunggu Rubrik</div>
+          <div id="kpiMenungguRubrik" class="kpi-value" style="color:var(--primary);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Rata-Rata Kelas</div>
+          <div id="kpiRataKelas" class="kpi-value">0</div>
+        </div>
+      </section>
+
+      <!-- Navigasi Tab Admin -->
+      <div class="tabs">
+        <button type="button" class="btn btn-secondary tab-btn active" data-tab="rekapTab">Rekap & Peringatan Siswa</button>
+        <button type="button" class="btn btn-secondary tab-btn" data-tab="rubricTab">Penilaian Rubrik & Kiriman</button>
+        <button type="button" class="btn btn-secondary tab-btn" data-tab="hashToolTab">Generator PIN Hash Siswa</button>
+      </div>
+
+      <!-- TAB 1: REKAP SISWA -->
+      <section id="rekapTab" class="card">
+        <h2>Rekap Pencapaian Target Siswa</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NIS</th>
+                <th>Nama Siswa</th>
+                <th>Kelas</th>
+                <th>Selesai</th>
+                <th>Rata-Rata</th>
+                <th>Terlambat</th>
+                <th>Status Target</th>
+                <th>Pesan / Peringatan</th>
+              </tr>
+            </thead>
+            <tbody id="rekapTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: PENILAIAN RUBRIK -->
+      <section id="rubricTab" class="card hidden">
+        <h2>Daftar Kiriman Tugas & Penilaian Rubrik</h2>
+        <p class="muted">Bobot rubrik standar: Grammar (25) + Vocabulary (25) + Content (30) + Organization (20) = 100.</p>
+        <div id="submissionsList"></div>
+      </section>
+
+      <!-- TAB 3: GENERATOR PIN HASH -->
+      <section id="hashToolTab" class="card hidden">
+        <h2>Generator Hash PIN untuk Akun Baru</h2>
+        <p class="muted">Masukkan PIN awal siswa (misal NIS atau PIN awal) untuk menghasilkan <code>pin_hash</code> yang disalin ke kolom <code>pin_hash</code> di sheet <code>USERS</code>.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; max-width:480px;">
+          <input id="rawPinForHash" type="text" class="input-control" placeholder="Contoh: 2026020 atau 1234" style="flex:1;" />
+          <button type="button" id="genHashBtn" class="btn btn-primary">Buat Hash</button>
+        </div>
+        <div id="hashResultBox" class="answer-preview hidden" style="margin-top:12px; word-break:break-all;"></div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- ==================== MODAL GANTI PIN (TERPADU UNTUK SEMUA ROLE) ==================== -->
+  <div id="pinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card">
+      <h2 id="pinModalTitle" style="margin:0 0 6px; font-size:18px;">Ganti PIN Akun</h2>
+      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">Masukkan PIN lama dan PIN baru (minimal 4 karakter).</p>
+
+      <div id="pinModalAlert" class="alert alert-error hidden"></div>
+
+      <form id="changePinForm">
+        <div class="field">
+          <label for="oldPinInput">PIN Lama</label>
+          <input id="oldPinInput" type="password" class="input-control" required />
+        </div>
+        <div class="field">
+          <label for="newPinInput">PIN Baru</label>
+          <input id="newPinInput" type="password" minlength="4" class="input-control" required />
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button id="cancelPinBtn" type="button" class="btn btn-secondary">Batal</button>
+          <button id="savePinBtn" type="submit" class="btn btn-primary" style="padding:0 18px;">Simpan PIN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyClKcwJQghXDMnU6gtrX2nz_cqBhNvU0MMZdIk7fjrtXHAX-vcZQBf7FafHVYT-kN8Lw/exec';
+
+    const STORAGE_KEYS = {
+      SESSION: 'EP_SESSION_DATA',
+      TARGET: 'EP_ACTIVE_TARGET'
+    };
+
+    let currentSession = null;
+    let latestSubmissions = [];
+
+    // Core DOM Elements
+    const appShell = document.getElementById('appShell');
+    const loginView = document.getElementById('loginView');
+    const studentDashboardView = document.getElementById('studentDashboardView');
+    const adminDashboardView = document.getElementById('adminDashboardView');
+
+    const loginForm = document.getElementById('loginForm');
+    const nisInput = document.getElementById('nisInput');
+    const pinInput = document.getElementById('pinInput');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginBtnText = document.getElementById('loginBtnText');
+    const loginAlert = document.getElementById('loginAlert');
+
+    // Pin Modal Elements
+    const pinModal = document.getElementById('pinModal');
+    const cancelPinBtn = document.getElementById('cancelPinBtn');
+    const changePinForm = document.getElementById('changePinForm');
+    const oldPinInput = document.getElementById('oldPinInput');
+    const newPinInput = document.getElementById('newPinInput');
+    const pinModalAlert = document.getElementById('pinModalAlert');
+    const savePinBtn = document.getElementById('savePinBtn');
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      bindCommonEvents();
+      bindStudentEvents();
+      bindAdminEvents();
+
+      const savedSession = readJsonStorage(STORAGE_KEYS.SESSION);
+      const savedTarget = readJsonStorage(STORAGE_KEYS.TARGET);
+
+      if (savedSession && savedSession.token) {
+        currentSession = savedSession;
+        routeByRole(currentSession, savedTarget);
+
+        const verified = await verifyTokenOnServer(currentSession.token);
+        if (!verified.ok) {
+          clearSessionStorage();
+          currentSession = null;
+          showLoginView('Sesi Anda telah berakhir. Silakan login kembali.');
+          return;
+        }
+
+        if (verified.session) {
+          currentSession = verified.session;
+          sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(currentSession));
+        }
+
+        await refreshActiveDashboard();
+      } else {
+        showLoginView();
+      }
+    });
+
+    function isStaffRole(role) {
+      const r = String(role || '').toUpperCase();
+      return r === 'TEACHER' || r === 'ADMIN';
+    }
+
+    function routeByRole(session, targetPayload = null) {
+      if (!session || !session.token) {
+        showLoginView();
+        return;
+      }
+
+      if (isStaffRole(session.role)) {
+        showAdminView(session);
+      } else {
+        showStudentView(session, targetPayload, null);
+      }
+    }
+
+    async function refreshActiveDashboard() {
+      if (!currentSession || !currentSession.token) return;
+      if (isStaffRole(currentSession.role)) {
+        await loadAdminDashboard();
+      } else {
+        await loadStudentDashboardData(currentSession);
+      }
+    }
+
+    /* ==================== VIEW SWITCHERS ==================== */
+    function showLoginView(message = '') {
+      appShell.classList.remove('wide-mode');
+      studentDashboardView.classList.add('hidden');
+      adminDashboardView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+
+      if (message) {
+        showAlert(loginAlert, message);
+      } else {
+        hideAlert(loginAlert);
+      }
+      nisInput.focus();
+    }
+
+    function showStudentView(session, target, dashboardPayload) {
+      appShell.classList.remove('wide-mode');
+      loginView.classList.add('hidden');
+      adminDashboardView.classList.add('hidden');
+      studentDashboardView.classList.remove('hidden');
+      renderStudentDashboard(session, target, dashboardPayload);
+    }
+
+    function showAdminView(session) {
+      appShell.classList.add('wide-mode');
+      loginView.classList.add('hidden');
+      studentDashboardView.classList.add('hidden');
+      adminDashboardView.classList.remove('hidden');
+      document.getElementById('adminGreeting').textContent = `Halo, ${session.nama_lengkap || 'Guru/Admin'}`;
+      document.getElementById('adminMeta').textContent = `Role: ${session.role} · NIS/ID: ${session.nis}`;
+    }
+
+    /* ==================== COMMON AUTH & PIN EVENTS ==================== */
+    function bindCommonEvents() {
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideAlert(loginAlert);
+
+        const nis = nisInput.value.trim();
+        const pin = pinInput.value.trim();
+
+        if (!nis || !pin) {
+          showAlert(loginAlert, 'NIS / ID Akun dan PIN wajib diisi.');
+          return;
+        }
+
+        loginBtn.disabled = true;
+        loginBtnText.textContent = 'Memeriksa akun...';
+
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'login', nis, pin })
+          });
+
+          const data = await res.json();
+          if (!data.ok || !data.session) {
+            showAlert(loginAlert, data.error || 'NIS/ID atau PIN tidak sesuai.');
+            return;
+          }
+
+          currentSession = data.session;
+          sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(currentSession));
+          if (data.target) {
+            sessionStorage.setItem(STORAGE_KEYS.TARGET, JSON.stringify(data.target));
+          }
+
+          pinInput.value = '';
+          routeByRole(currentSession, data.target || null);
+          await refreshActiveDashboard();
+        } catch (err) {
+          showAlert(loginAlert, 'Gagal terhubung ke server. Periksa koneksi internet atau URL Web App.');
+        } finally {
+          loginBtn.disabled = false;
+          loginBtnText.textContent = 'Masuk ke Portal';
+        }
+      });
+
+      document.getElementById('studentLogoutBtn').addEventListener('click', handleLogout);
+      document.getElementById('adminLogoutBtn').addEventListener('click', handleLogout);
+
+      document.getElementById('openPinModalBtn').addEventListener('click', openChangePinModal);
+      document.getElementById('adminOpenPinModalBtn').addEventListener('click', openChangePinModal);
+
+      cancelPinBtn.addEventListener('click', () => {
+        pinModal.classList.add('hidden');
+      });
+
+      changePinForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideAlert(pinModalAlert);
+
+        if (!currentSession || !currentSession.token) {
+          pinModal.classList.add('hidden');
+          showLoginView('Sesi berakhir, silakan login ulang.');
+          return;
+        }
+
+        const oldPin = oldPinInput.value.trim();
+        const newPin = newPinInput.value.trim();
+
+        if (newPin.length < 4) {
+          showAlert(pinModalAlert, 'PIN baru minimal 4 karakter.');
+          return;
+        }
+
+        savePinBtn.disabled = true;
+        savePinBtn.textContent = 'Menyimpan...';
+
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'change_pin', token: currentSession.token, pin: oldPin, newPin })
+          });
+
+          const data = await res.json();
+          if (!data.ok) {
+            showAlert(pinModalAlert, data.error || 'Gagal memperbarui PIN.');
+            return;
+          }
+
+          if (data.session) {
+            currentSession = data.session;
+            sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(currentSession));
+            if (!isStaffRole(currentSession.role)) {
+              renderStudentDashboard(currentSession, readJsonStorage(STORAGE_KEYS.TARGET), null);
+            }
+          }
+
+          pinModal.classList.add('hidden');
+          if (isStaffRole(currentSession.role)) {
+            showAdminNotice('alert-success', 'PIN akun berhasil diperbarui.');
+          } else {
+            alert('PIN berhasil diperbarui.');
+          }
+        } catch (err) {
+          showAlert(pinModalAlert, 'Terjadi kesalahan jaringan saat mengganti PIN.');
+        } finally {
+          savePinBtn.disabled = false;
+          savePinBtn.textContent = 'Simpan PIN';
+        }
+      });
+    }
+
+    function openChangePinModal() {
+      hideAlert(pinModalAlert);
+      changePinForm.reset();
+      pinModal.classList.remove('hidden');
+      oldPinInput.focus();
+    }
+
+    async function handleLogout() {
+      if (currentSession && currentSession.token) {
+        try {
+          await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'logout', token: currentSession.token })
+          });
+        } catch (err) {}
+      }
+      clearSessionStorage();
+      currentSession = null;
+      loginForm.reset();
+      showLoginView();
+    }
+
+    async function verifyTokenOnServer(token) {
+      try {
+        const url = `${API_URL}?action=session&token=${encodeURIComponent(token)}`;
+        const res = await fetch(url);
+        return await res.json();
+      } catch (err) {
+        return { ok: true };
+      }
+    }
+
+    /* ==================== STUDENT PORTAL LOGIC ==================== */
+    function bindStudentEvents() {
+      document.getElementById('studentRefreshBtn').addEventListener('click', () => {
+        if (currentSession) loadStudentDashboardData(currentSession);
+      });
+    }
+
+    async function loadStudentDashboardData(session) {
+      if (!session || !session.token) return;
+      try {
+        const url = `${API_URL}?action=get_student_dashboard&token=${encodeURIComponent(session.token)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && data.ok) {
+          if (data.target) {
+            sessionStorage.setItem(STORAGE_KEYS.TARGET, JSON.stringify(data.target));
+          }
+          renderStudentDashboard(session, data.target, data);
+        }
+      } catch (err) {}
+    }
+
+    function renderStudentDashboard(session, target, dashboardPayload) {
+      const activeTarget = target || {
+        target_rata_rata: 80,
+        target_penyelesaian_pct: 90,
+        minimal_tugas_wajib: 10
+      };
+
+      const summary = (dashboardPayload && dashboardPayload.summary) || {
+        tugas_selesai: 0,
+        total_tugas_aktif: 0,
+        minimal_tugas_wajib: Number(activeTarget.minimal_tugas_wajib) || 10,
+        persen_penyelesaian: 0,
+        rata_rata_nilai: 0
+      };
+
+      const avgScore = Number(summary.rata_rata_nilai) || 0;
+      const doneTasks = Number(summary.tugas_selesai) || 0;
+      const targetAvg = Number(activeTarget.target_rata_rata) || 80;
+      const minTasks = Number(summary.minimal_tugas_wajib || activeTarget.minimal_tugas_wajib) || 10;
+      const targetPct = Number(activeTarget.target_penyelesaian_pct) || 90;
+
+      const achievementRatio = targetAvg > 0 ? Math.min(100, Math.round((avgScore / targetAvg) * 100)) : 0;
+      const classLabel = formatClassLabel(session.nama_kelas || session.kelas_id || '-');
+
+      document.getElementById('studentGreeting').textContent = `Selamat belajar, ${session.nama_lengkap || 'Siswa'}!`;
+      document.getElementById('studentClassMeta').textContent = `NIS: ${session.nis || '-'} · ${classLabel}`;
+      document.getElementById('bankSourceBadge').textContent = `Bank: ${session.jenjang_bank || 'BANK_7'}`;
+
+      document.getElementById('forcedPinNotice').classList.toggle('hidden', !session.wajib_ganti_pin);
+
+      document.getElementById('avgScoreValue').textContent = avgScore;
+      document.getElementById('avgTargetSub').textContent = `Target rata-rata: ${targetAvg}`;
+      document.getElementById('doneCountValue').textContent = `${doneTasks}/${minTasks}`;
+      document.getElementById('minTaskSub').textContent = `Minimal tugas wajib: ${minTasks}`;
+      document.getElementById('targetPctValue').textContent = `${achievementRatio}%`;
+      document.getElementById('targetRuleLabel').textContent = `Target nilai ${targetAvg} · Penyelesaian ${targetPct}%`;
+
+      if (session.expires_at) {
+        const expDate = new Date(session.expires_at);
+        document.getElementById('sessionExpSub').textContent = `Sesi s.d. ${expDate.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}`;
+      }
+
+      const isTargetMet = avgScore >= targetAvg && doneTasks >= minTasks;
+      const fillEl = document.getElementById('targetProgressFill');
+      fillEl.style.width = `${achievementRatio}%`;
+      fillEl.classList.toggle('achieved', isTargetMet);
+
+      const bannerEl = document.getElementById('targetStatusBanner');
+      if (isTargetMet) {
+        bannerEl.className = 'alert alert-success';
+        bannerEl.innerHTML =
+          `<strong>Status Portofolio: Target Tercapai</strong> — Rata-rata nilai Anda <strong>${avgScore}</strong> (target ${targetAvg}) dan tugas selesai <strong>${doneTasks}</strong>.`;
+      } else {
+        bannerEl.className = 'alert alert-warn';
+        bannerEl.innerHTML =
+          `<strong>Status Portofolio: Perlu Perhatian</strong> — Rata-rata nilai Anda saat ini <strong>${avgScore}</strong> dari target <strong>${targetAvg}</strong>, dan tugas selesai <strong>${doneTasks}/${minTasks}</strong>.`;
+      }
+
+      document.getElementById('targetRecommendation').textContent =
+        `Rekomendasi: Kerjakan tugas pada ${classLabel} dan pantau pembaruan nilai setelah pengiriman atau penilaian rubrik guru.`;
+
+      const taskItems = (dashboardPayload && Array.isArray(dashboardPayload.tasks) && dashboardPayload.tasks.length > 0)
+        ? dashboardPayload.tasks
+        : buildDefaultClassTasks(session);
+
+      renderClassTasks(taskItems, classLabel);
+    }
+
+    function buildDefaultClassTasks(session) {
+      const jenjang = String(session.jenjang_bank || 'BANK_7').toUpperCase();
+      const bankFile = jenjang === 'BANK_8' ? 'bank_kelas8.html' : jenjang === 'BANK_9' ? 'bank_kelas9.html' : 'bank_kelas7.html';
+      const prefix = jenjang === 'BANK_8' ? 'TGS-8' : jenjang === 'BANK_9' ? 'TGS-9' : 'TGS-7';
+
+      return [
+        {
+          assignment_id: `${prefix}-ASG-01`,
+          tugas_id: `${prefix}-01`,
+          bank_file: bankFile,
+          materi: 'Materi Utama 1',
+          judul_tugas: 'Tugas 01 — Latihan Pemahaman & Kosakata',
+          tipe_tugas: 'AUTO_GRADED',
+          mode_akses: 'WAJIB',
+          status_pengerjaan: 'TERSEDIA',
+          nilai_akhir: null
+        },
+        {
+          assignment_id: `${prefix}-ASG-02`,
+          tugas_id: `${prefix}-02`,
+          bank_file: bankFile,
+          materi: 'Materi Utama 2',
+          judul_tugas: 'Tugas 02 — Reading & Struktur Kalimat',
+          tipe_tugas: 'AUTO_GRADED',
+          mode_akses: 'WAJIB',
+          status_pengerjaan: 'TERSEDIA',
+          nilai_akhir: null
+        },
+        {
+          assignment_id: `${prefix}-ASG-03`,
+          tugas_id: `${prefix}-03`,
+          bank_file: bankFile,
+          materi: 'Portofolio Keterampilan',
+          judul_tugas: 'Tugas 03 — Writing / Speaking Portfolio Task',
+          tipe_tugas: 'TEACHER_RUBRIC',
+          mode_akses: 'MANDIRI',
+          status_pengerjaan: 'TERSEDIA',
+          nilai_akhir: null
+        }
+      ];
+    }
+
+    function renderClassTasks(tasks, classLabel) {
+      const container = document.getElementById('taskListContainer');
+      container.innerHTML = tasks
+        .map((t) => {
+          const status = String(t.status_pengerjaan || 'TERSEDIA').toUpperCase();
+          const modeLabel = String(t.tipe_tugas || '').includes('RUBRIC') ? 'Rubrik Guru' : 'Penilaian Otomatis';
+          const bankFile = t.bank_file || 'bank_kelas7.html';
+          const href = `${bankFile}?tugas_id=${encodeURIComponent(t.tugas_id || '')}&assignment_id=${encodeURIComponent(t.assignment_id || '')}`;
+
+          let badgeHtml = `<span class="pill pill-open">Tersedia</span>`;
+          if (status === 'SELESAI') {
+            const scoreText = typeof t.nilai_akhir === 'number' && !isNaN(t.nilai_akhir) ? ` · ${t.nilai_akhir}` : '';
+            badgeHtml = `<span class="pill pill-done">Selesai${scoreText}</span>`;
+          } else if (status === 'MENUNGGU_GURU') {
+            badgeHtml = `<span class="pill pill-pending">Menunggu Guru</span>`;
+          } else if (status === 'BELUM_DIBUKA') {
+            badgeHtml = `<span class="pill pill-pending">Belum Dibuka</span>`;
+          }
+
+          return `
+            <article class="task-item">
+              <div>
+                <h3 class="task-title">${escapeHtml(t.judul_tugas || t.tugas_id)}</h3>
+                <div class="task-meta">${escapeHtml(classLabel)} · ${escapeHtml(t.materi || '')} · ${escapeHtml(modeLabel)}</div>
+              </div>
+              <div class="task-actions">
+                ${badgeHtml}
+                <a href="${href}" class="btn btn-secondary" style="min-height:36px; padding:6px 12px; font-size:12.5px;">Kerjakan</a>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    /* ==================== ADMIN / TEACHER PORTAL LOGIC ==================== */
+    function bindAdminEvents() {
+      document.getElementById('adminRefreshBtn').addEventListener('click', () => loadAdminDashboard());
+      document.getElementById('recalcBtn').addEventListener('click', onRecalculateRekap);
+      document.getElementById('kelasFilterSelect').addEventListener('change', () => loadAdminDashboard());
+      document.getElementById('genHashBtn').addEventListener('click', onGeneratePinHash);
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const targetId = btn.getAttribute('data-tab');
+          ['rekapTab', 'rubricTab', 'hashToolTab'].forEach((secId) => {
+            document.getElementById(secId).classList.toggle('hidden', secId !== targetId);
+          });
+        });
+      });
+    }
+
+    async function loadAdminDashboard() {
+      if (!currentSession || !currentSession.token) return;
+      const kelasId = document.getElementById('kelasFilterSelect').value || 'ALL';
+      const url = `${API_URL}?action=get_admin_dashboard&token=${encodeURIComponent(currentSession.token)}&kelas_id=${encodeURIComponent(kelasId)}`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data.ok) {
+          showAdminNotice('alert-error', data.error || 'Gagal memuat dashboard guru.');
+          return;
+        }
+        populateClassFilter(data.classes || [], kelasId);
+        renderAdminKpi(data.kpi || {});
+        renderRekapTable(data.students || []);
+        latestSubmissions = data.submissions || [];
+        renderSubmissions(latestSubmissions);
+      } catch (err) {
+        showAdminNotice('alert-error', 'Kesalahan jaringan saat memuat data guru.');
+      }
+    }
+
+    async function onRecalculateRekap() {
+      if (!currentSession || !currentSession.token) return;
+      const kelasId = document.getElementById('kelasFilterSelect').value || 'ALL';
+      const btn = document.getElementById('recalcBtn');
+      btn.disabled = true;
+      btn.textContent = 'Menghitung...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'recalculate_rekap', token: currentSession.token, kelas_id: kelasId })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showAdminNotice('alert-success', data.message || 'Rekap diperbarui.');
+          await loadAdminDashboard();
+        } else {
+          showAdminNotice('alert-error', data.error || 'Gagal memperbarui rekap.');
+        }
+      } catch (err) {
+        showAdminNotice('alert-error', 'Kesalahan jaringan saat memperbarui rekap.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Hitung Ulang Rekap';
+      }
+    }
+
+    async function onGeneratePinHash() {
+      if (!currentSession || !currentSession.token) return;
+      const rawPin = document.getElementById('rawPinForHash').value.trim();
+      const box = document.getElementById('hashResultBox');
+      if (rawPin.length < 4) {
+        box.textContent = 'PIN minimal 4 karakter.';
+        box.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'generate_pin_hash', token: currentSession.token, pin: rawPin })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          box.innerHTML = `<strong>PIN:</strong> ${escapeHtml(rawPin)}<br/><strong>pin_hash:</strong> <code>${escapeHtml(data.pin_hash)}</code>`;
+        } else {
+          box.textContent = data.error || 'Gagal membuat hash.';
+        }
+      } catch (err) {
+        box.textContent = 'Kesalahan jaringan saat membuat hash.';
+      }
+      box.classList.remove('hidden');
+    }
+
+    function populateClassFilter(classes, currentVal) {
+      const sel = document.getElementById('kelasFilterSelect');
+      const options = [`<option value="ALL">Semua Kelas</option>`].concat(
+        classes.map((c) => `<option value="${escapeHtml(c.kelas_id)}">${escapeHtml(c.nama_kelas)}</option>`)
+      );
+      sel.innerHTML = options.join('');
+      if ([...sel.options].some((o) => o.value === currentVal)) {
+        sel.value = currentVal;
+      }
+    }
+
+    function renderAdminKpi(kpi) {
+      document.getElementById('kpiTotalSiswa').textContent = kpi.total_siswa ?? 0;
+      document.getElementById('kpiTercapai').textContent = kpi.target_tercapai ?? 0;
+      document.getElementById('kpiPerluPerhatian').textContent = kpi.perlu_perhatian ?? 0;
+      document.getElementById('kpiMenungguRubrik').textContent = kpi.menunggu_rubrik ?? 0;
+      document.getElementById('kpiRataKelas').textContent = kpi.rata_rata_kelas ?? 0;
+    }
+
+    function renderRekapTable(students) {
+      const tbody = document.getElementById('rekapTableBody');
+      if (!students.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="muted">Belum ada data siswa.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = students
+        .map((s) => {
+          const isOk = String(s.status_target).toUpperCase() === 'TERCAPAI';
+          return `
+            <tr>
+              <td>${escapeHtml(s.nis)}</td>
+              <td><strong>${escapeHtml(s.nama_lengkap)}</strong></td>
+              <td>${escapeHtml(s.nama_kelas)}</td>
+              <td>${s.tugas_selesai}/${s.total_tugas_aktif} (${s.persen_selesai}%)</td>
+              <td><strong>${s.rata_rata_nilai}</strong></td>
+              <td>${s.jumlah_terlambat}</td>
+              <td><span class="pill ${isOk ? 'pill-ok' : 'pill-warn'}">${escapeHtml(s.status_target)}</span></td>
+              <td>${escapeHtml(s.pesan_peringatan)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function renderSubmissions(submissions) {
+      const container = document.getElementById('submissionsList');
+      if (!submissions.length) {
+        container.innerHTML = `<p class="muted">Belum ada kiriman tugas.</p>`;
+        return;
+      }
+
+      container.innerHTML = submissions
+        .map((sub) => {
+          const itemsHtml = (sub.items || [])
+            .map(
+              (it) => `
+              <div class="answer-preview">
+                <div><strong>${escapeHtml(it.soal_id)}</strong> · Skor: <strong>${it.skor_item !== '' ? escapeHtml(it.skor_item) : '-'}</strong> (${escapeHtml(it.diperiksa_oleh)})</div>
+                <div style="margin-top:4px; white-space:pre-wrap;">${escapeHtml(it.jawaban_siswa || '[Kosong]')}</div>
+              </div>
+            `
+            )
+            .join('');
+
+          return `
+            <div class="sub-card" data-hasil-id="${escapeHtml(sub.hasil_id)}">
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>${escapeHtml(sub.nama_lengkap)}</strong> (${escapeHtml(sub.nis)}) · <span class="muted">${escapeHtml(sub.nama_kelas)}</span>
+                  <div class="muted">${escapeHtml(sub.tugas_id)} — ${escapeHtml(sub.judul_tugas)} · ID: <code>${escapeHtml(sub.hasil_id)}</code></div>
+                </div>
+                <div>
+                  <span class="pill ${sub.status_pengerjaan === 'SELESAI' ? 'pill-ok' : 'pill-warn'}">${escapeHtml(sub.status_pengerjaan)}</span>
+                  ${sub.nilai_akhir !== null ? `<span class="pill pill-ok" style="margin-left:6px;">Nilai: ${escapeHtml(sub.nilai_akhir)}</span>` : ''}
+                </div>
+              </div>
+
+              ${itemsHtml}
+
+              <div class="rubric-grid">
+                <div>
+                  <label class="muted">Grammar (max 25)</label>
+                  <input type="number" min="0" max="25" step="0.5" class="input-control r-grammar" placeholder="0 - 25" />
+                </div>
+                <div>
+                  <label class="muted">Vocabulary (max 25)</label>
+                  <input type="number" min="0" max="25" step="0.5" class="input-control r-vocab" placeholder="0 - 25" />
+                </div>
+                <div>
+                  <label class="muted">Content (max 30)</label>
+                  <input type="number" min="0" max="30" step="0.5" class="input-control r-content" placeholder="0 - 30" />
+                </div>
+                <div>
+                  <label class="muted">Organization (max 20)</label>
+                  <input type="number" min="0" max="20" step="0.5" class="input-control r-org" placeholder="0 - 20" />
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom:10px;">
+                <label class="muted">Catatan Guru</label>
+                <textarea class="r-note" placeholder="Tulis umpan balik untuk siswa...">${escapeHtml(sub.catatan_guru)}</textarea>
+              </div>
+
+              <button type="button" class="btn btn-primary save-rubric-btn" data-save-hasil="${escapeHtml(sub.hasil_id)}">Simpan Nilai Rubrik</button>
+            </div>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('.save-rubric-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const hasilId = btn.getAttribute('data-save-hasil');
+          const card = container.querySelector(`.sub-card[data-hasil-id="${CSS.escape(hasilId)}"]`);
+          const g = Number(card.querySelector('.r-grammar').value) || 0;
+          const v = Number(card.querySelector('.r-vocab').value) || 0;
+          const c = Number(card.querySelector('.r-content').value) || 0;
+          const o = Number(card.querySelector('.r-org').value) || 0;
+          const note = card.querySelector('.r-note').value.trim();
+
+          const rubricScores = [
+            { aspek: 'Grammar', skor: Math.min(25, Math.max(0, g)), max: 25 },
+            { aspek: 'Vocabulary', skor: Math.min(25, Math.max(0, v)), max: 25 },
+            { aspek: 'Content', skor: Math.min(30, Math.max(0, c)), max: 30 },
+            { aspek: 'Organization', skor: Math.min(20, Math.max(0, o)), max: 20 }
+          ];
+
+          btn.disabled = true;
+          btn.textContent = 'Menyimpan...';
+
+          try {
+            const res = await fetch(API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'grade_rubric',
+                token: currentSession.token,
+                hasil_id: hasilId,
+                rubricScores,
+                catatanGuru: note
+              })
+            });
+            const data = await res.json();
+            if (data.ok) {
+              showAdminNotice('alert-success', data.message || 'Nilai rubrik tersimpan.');
+              await loadAdminDashboard();
+            } else {
+              showAdminNotice('alert-error', data.error || 'Gagal menyimpan nilai rubrik.');
+            }
+          } catch (err) {
+            showAdminNotice('alert-error', 'Kesalahan jaringan saat menyimpan nilai rubrik.');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Simpan Nilai Rubrik';
+          }
+        });
+      });
+    }
+
+    function showAdminNotice(cls, msg) {
+      const el = document.getElementById('adminNotice');
+      el.className = `alert ${cls}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    /* ==================== UTILITIES ==================== */
+    function formatClassLabel(rawLabel) {
+      const cleaned = String(rawLabel || '').trim();
+      if (!cleaned) return 'Kelas -';
+      return /^kelas\s+/i.test(cleaned) ? cleaned : `Kelas ${cleaned}`;
+    }
+
+    function showAlert(el, msg) {
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function hideAlert(el) {
+      el.textContent = '';
+      el.classList.add('hidden');
+    }
+
+    function readJsonStorage(key) {
+      try {
+        const raw = sessionStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearSessionStorage() {
+      sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+      sessionStorage.removeItem(STORAGE_KEYS.TARGET);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
